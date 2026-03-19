@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+
+# Virtual Environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+nul
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Large Data & Models (regenerate via pipeline)
+embeddings/*.npz
+models/eo_classifier/best_classifier.pth
+models/eo_classifier/confusion_matrix.png
+models/eo_classifier/training_curves.png
+models/lora_eo_1b/
+data/raw/
+data/eurosat/2750/
+
+# Cache
+pip_cache/
+.cache/
+hf_cache/
+
+# Generated
+eval/*.png
+eval/*.pdf
+captions/*.json
+
+# Misc
+get-pip.py
+*.bat
+*.ps1

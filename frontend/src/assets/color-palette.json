@@ -1,0 +1,71 @@
+{
+  "theme": "ISRO Space Mission Control",
+  "palette": {
+    "primary": {
+      "saffron": {
+        "hex": "#FF9933",
+        "rgb": "rgb(255, 153, 51)",
+        "usage": "Primary accent, CTA buttons, ISRO branding highlights"
+      },
+      "white": {
+        "hex": "#FFFFFF",
+        "rgb": "rgb(255, 255, 255)",
+        "usage": "Primary text, icons, high contrast elements"
+      },
+      "deepSpace": {
+        "hex": "#000814",
+        "rgb": "rgb(0, 8, 20)",
+        "usage": "Main background, dark panels"
+      }
+    },
+    "accents": {
+      "neonBlue": {
+        "hex": "#00D9FF",
+        "rgb": "rgb(0, 217, 255)",
+        "usage": "Interactive elements, glow effects, active states, borders"
+      },
+      "cosmicPurple": {
+        "hex": "#7B2CBF",
+        "rgb": "rgb(123, 44, 191)",
+        "usage": "Secondary accent, gradients, hover effects"
+      },
+      "auroraGreen": {
+        "hex": "#06FFA5",
+        "rgb": "rgb(6, 255, 165)",
+        "usage": "Success indicators, active status, positive feedback"
+      },
+      "satelliteGray": {
+        "hex": "#8B949E",
+        "rgb": "rgb(139, 148, 158)",
+        "usage": "Secondary text, disabled states, subtle elements"
+      }
+    },
+    "gradients": {
+      "spaceBackground": "linear-gradient(135deg, #000814 0%, #001D3D 50%, #003566 100%)",
+      "aurora": "linear-gradient(135deg, #7B2CBF 0%, #00D9FF 100%)",
+      "hologram": "linear-gradient(45deg, rgba(0,217,255,0.1) 0%, rgba(123,44,191,0.1) 100%)",
+      "button": "linear-gradient(to right, #00D9FF, #7B2CBF)",
+      "glow": "linear-gradient(to bottom, rgba(0,217,255,0.5), transparent)"
+    }
+  },
+  "semanticColors": {
+    "success": "#06FFA5",
+    "warning": "#FFD60A",
+    "error": "#FF006E",
+    "info": "#00D9FF",
+    "active": "#06FFA5",
+    "inactive": "#8B949E"
+  },
+  "glassEffect": {
+    "light": "rgba(255, 255, 255, 0.05)",
+    "medium": "rgba(255, 255, 255, 0.1)",
+    "strong": "rgba(255, 255, 255, 0.15)",
+    "border": "rgba(255, 255, 255, 0.1)"
+  },
+  "shadows": {
+    "neonGlow": "0 0 30px rgba(0, 217, 255, 0.5)",
+    "purpleGlow": "0 0 40px rgba(123, 44, 191, 0.4)",
+    "greenGlow": "0 0 20px rgba(6, 255, 165, 0.6)",
+    "combined": "0 0 30px rgba(0,217,255,0.5), 0 0 60px rgba(123,44,191,0.4)"
+  }
+}

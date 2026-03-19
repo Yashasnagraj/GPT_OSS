@@ -1,0 +1,181 @@
+C:\Python310\lib\site-packages\transformers\utils\hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+A new version of the following files was downloaded from https://huggingface.co/tiiuae/falcon-7b-instruct:
+- configuration_falcon.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+
+WARNING: You are currently loading Falcon using legacy code contained in the model repository. Falcon has now been fully ported into the Hugging Face transformers library. For the most up-to-date and high-performance version of the Falcon model code, please update to the latest version of transformers and then load the model without the trust_remote_code=True argument.
+
+A new version of the following files was downloaded from https://huggingface.co/tiiuae/falcon-7b-instruct:
+- modeling_falcon.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+Device: cpu
+============================================================
+LoRA Fine-tuning for EO Domain Q&A
+============================================================
+
+[1/5] Creating EO instruction dataset...
+  Created 35 instruction examples
+  Saved to: ..\models\lora_eo\eo_instructions.json
+
+[3/5] Loading Falcon-7B-Instruct...
+  Loading tokenizer...
+  Loading model in FP32 (CPU)...
+  WARNING: This will use ~14GB RAM and be slow. Consider using GPU.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+Error while downloading from https://huggingface.co/tiiuae/falcon-7b-instruct/resolve/8782b5c5d8c9290412416618f36a133653e85285/model-00001-of-00002.safetensors: HTTPSConnectionPool(host='cas-bridge.xethub.hf.co', port=443): Read timed out.
+Trying to resume download...
+Fetching 2 files:   0%|          | 0/2 [46:08<?, ?it/s]
+Traceback (most recent call last):
+  File "C:\Python310\lib\site-packages\urllib3\response.py", line 754, in _error_catcher
+    yield
+  File "C:\Python310\lib\site-packages\urllib3\response.py", line 879, in _raw_read
+    data = self._fp_read(amt, read1=read1) if not fp_closed else b""
+  File "C:\Python310\lib\site-packages\urllib3\response.py", line 862, in _fp_read
+    return self._fp.read(amt) if amt is not None else self._fp.read()
+  File "C:\Python310\lib\http\client.py", line 465, in read
+    s = self.fp.read(amt)
+  File "C:\Python310\lib\socket.py", line 705, in readinto
+    return self._sock.recv_into(b)
+  File "C:\Python310\lib\ssl.py", line 1274, in recv_into
+    return self.read(nbytes, buffer)
+  File "C:\Python310\lib\ssl.py", line 1130, in read
+    return self._sslobj.read(len, buffer)
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Python310\lib\site-packages\requests\models.py", line 820, in generate
+    yield from self.raw.stream(chunk_size, decode_content=True)
+  File "C:\Python310\lib\site-packages\urllib3\response.py", line 1066, in stream
+    data = self.read(amt=amt, decode_content=decode_content)
+  File "C:\Python310\lib\site-packages\urllib3\response.py", line 955, in read
+    data = self._raw_read(amt)
+  File "C:\Python310\lib\site-packages\urllib3\response.py", line 878, in _raw_read
+    with self._error_catcher():
+  File "C:\Python310\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Python310\lib\site-packages\urllib3\response.py", line 759, in _error_catcher
+    raise ReadTimeoutError(self._pool, None, "Read timed out.") from e  # type: ignore[arg-type]
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='cas-bridge.xethub.hf.co', port=443): Read timed out.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Python310\lib\site-packages\huggingface_hub\file_download.py", line 494, in http_get
+    for chunk in r.iter_content(chunk_size=constants.DOWNLOAD_CHUNK_SIZE):
+  File "C:\Python310\lib\site-packages\requests\models.py", line 826, in generate
+    raise ConnectionError(e)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='cas-bridge.xethub.hf.co', port=443): Read timed out.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Python310\lib\site-packages\urllib3\connection.py", line 198, in _new_conn
+    sock = connection.create_connection(
+  File "C:\Python310\lib\site-packages\urllib3\util\connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+  File "C:\Python310\lib\socket.py", line 955, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Python310\lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+  File "C:\Python310\lib\site-packages\urllib3\connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "C:\Python310\lib\site-packages\urllib3\connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "C:\Python310\lib\site-packages\urllib3\connectionpool.py", line 1093, in _validate_conn
+    conn.connect()
+  File "C:\Python310\lib\site-packages\urllib3\connection.py", line 704, in connect
+    self.sock = sock = self._new_conn()
+  File "C:\Python310\lib\site-packages\urllib3\connection.py", line 205, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: <urllib3.connection.HTTPSConnection object at 0x000001C362841F00>: Failed to resolve 'huggingface.co' ([Errno 11001] getaddrinfo failed)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Python310\lib\site-packages\requests\adapters.py", line 667, in send
+    resp = conn.urlopen(
+  File "C:\Python310\lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+  File "C:\Python310\lib\site-packages\urllib3\util\retry.py", line 519, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /tiiuae/falcon-7b-instruct/resolve/8782b5c5d8c9290412416618f36a133653e85285/model-00001-of-00002.safetensors (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x000001C362841F00>: Failed to resolve 'huggingface.co' ([Errno 11001] getaddrinfo failed)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\ISRO_OSS\eo-vision-llm\notebooks\04_lora_finetune.py", line 485, in <module>
+    main()
+  File "D:\ISRO_OSS\eo-vision-llm\notebooks\04_lora_finetune.py", line 463, in main
+    model, tokenizer = load_model_and_tokenizer()
+  File "D:\ISRO_OSS\eo-vision-llm\notebooks\04_lora_finetune.py", line 350, in load_model_and_tokenizer
+    model = AutoModelForCausalLM.from_pretrained(
+  File "C:\Python310\lib\site-packages\transformers\models\auto\auto_factory.py", line 593, in from_pretrained
+    return model_class.from_pretrained(
+  File "C:\Python310\lib\site-packages\transformers\modeling_utils.py", line 317, in _wrapper
+    return func(*args, **kwargs)
+  File "C:\Python310\lib\site-packages\transformers\modeling_utils.py", line 4923, in from_pretrained
+    checkpoint_files, sharded_metadata = _get_resolved_checkpoint_files(
+  File "C:\Python310\lib\site-packages\transformers\modeling_utils.py", line 1337, in _get_resolved_checkpoint_files
+    checkpoint_files, sharded_metadata = get_checkpoint_shard_files(
+  File "C:\Python310\lib\site-packages\transformers\utils\hub.py", line 1120, in get_checkpoint_shard_files
+    cached_filenames = cached_files(
+  File "C:\Python310\lib\site-packages\transformers\utils\hub.py", line 567, in cached_files
+    raise e
+  File "C:\Python310\lib\site-packages\transformers\utils\hub.py", line 494, in cached_files
+    snapshot_download(
+  File "C:\Python310\lib\site-packages\huggingface_hub\utils\_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "C:\Python310\lib\site-packages\huggingface_hub\_snapshot_download.py", line 332, in snapshot_download
+    thread_map(
+  File "C:\Python310\lib\site-packages\tqdm\contrib\concurrent.py", line 69, in thread_map
+    return _executor_map(ThreadPoolExecutor, fn, *iterables, **tqdm_kwargs)
+  File "C:\Python310\lib\site-packages\tqdm\contrib\concurrent.py", line 51, in _executor_map
+    return list(tqdm_class(ex.map(fn, *iterables, chunksize=chunksize), **kwargs))
+  File "C:\Python310\lib\site-packages\tqdm\std.py", line 1181, in __iter__
+    for obj in iterable:
+  File "C:\Python310\lib\concurrent\futures\_base.py", line 621, in result_iterator
+    yield _result_or_cancel(fs.pop())
+  File "C:\Python310\lib\concurrent\futures\_base.py", line 319, in _result_or_cancel
+    return fut.result(timeout)
+  File "C:\Python310\lib\concurrent\futures\_base.py", line 458, in result
+    return self.__get_result()
+  File "C:\Python310\lib\concurrent\futures\_base.py", line 403, in __get_result
+    raise self._exception
+  File "C:\Python310\lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "C:\Python310\lib\site-packages\huggingface_hub\_snapshot_download.py", line 306, in _inner_hf_hub_download
+    return hf_hub_download(
+  File "C:\Python310\lib\site-packages\huggingface_hub\utils\_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "C:\Python310\lib\site-packages\huggingface_hub\file_download.py", line 1008, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+  File "C:\Python310\lib\site-packages\huggingface_hub\file_download.py", line 1169, in _hf_hub_download_to_cache_dir
+    _download_to_tmp_and_move(
+  File "C:\Python310\lib\site-packages\huggingface_hub\file_download.py", line 1736, in _download_to_tmp_and_move
+    http_get(
+  File "C:\Python310\lib\site-packages\huggingface_hub\file_download.py", line 511, in http_get
+    return http_get(
+  File "C:\Python310\lib\site-packages\huggingface_hub\file_download.py", line 420, in http_get
+    r = _request_wrapper(
+  File "C:\Python310\lib\site-packages\huggingface_hub\file_download.py", line 309, in _request_wrapper
+    response = http_backoff(method=method, url=url, **params, retry_on_exceptions=(), retry_on_status_codes=(429,))
+  File "C:\Python310\lib\site-packages\huggingface_hub\utils\_http.py", line 310, in http_backoff
+    response = session.request(method=method, url=url, **kwargs)
+  File "C:\Python310\lib\site-packages\requests\sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Python310\lib\site-packages\requests\sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Python310\lib\site-packages\huggingface_hub\utils\_http.py", line 96, in send
+    return super().send(request, *args, **kwargs)
+  File "C:\Python310\lib\site-packages\requests\adapters.py", line 700, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: (MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /tiiuae/falcon-7b-instruct/resolve/8782b5c5d8c9290412416618f36a133653e85285/model-00001-of-00002.safetensors (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x000001C362841F00>: Failed to resolve \'huggingface.co\' ([Errno 11001] getaddrinfo failed)"))'), '(Request ID: 41cf1346-224f-4c80-94d9-fe3ffcdcbf55)')
